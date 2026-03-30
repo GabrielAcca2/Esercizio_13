@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Somma Massima</title>
+</head>
+<body>
+
+<p>Inserisci quattro numeri:</p>
+<input id="n1" type="number" placeholder="Numero 1">
+<input id="n2" type="number" placeholder="Numero 2">
+<input id="n3" type="number" placeholder="Numero 3">
+<input id="n4" type="number" placeholder="Numero 4"><br><br>
+
+<button onclick="sommaMax()">Calcola somma massima</button>
+
+<p id="risultato">----</p>
+
+<script>
+function sommaMax(){
+let a = parseInt(document.getElementById("n1").value);
+let b = parseInt(document.getElementById("n2").value);
+let c = parseInt(document.getElementById("n3").value);
+let d = parseInt(document.getElementById("n4").value);
+
+
+let maxSomma = a + b;
+let num1 = a;
+let num2 = b;
+
+
+if(a + c > maxSomma){ maxSomma = a + c; num1=a; num2=c; }
+if(a + d > maxSomma){ maxSomma = a + d; num1=a; num2=d; }
+if(b + c > maxSomma){ maxSomma = b + c; num1=b; num2=c; }
+if(b + d > maxSomma){ maxSomma = b + d; num1=b; num2=d; }
+if(c + d > maxSomma){ maxSomma = c + d; num1=c; num2=d; }
+
+document.getElementById("risultato").innerText =
+"I due numeri con somma massima sono " + num1 + " e " + num2 + " = " + maxSomma;
+}
+</script>
+
+</body>
+</html>
